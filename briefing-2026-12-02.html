@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief · 2026-12-02 (수)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --mr-noir:#0F0F0F;--mr-rouge:#C8102E;--mr-rouge-deep:#7A0C1C;--mr-ivoire:#F7F3EC;
+  --mr-encre:#1A1A1A;--mr-gris:#6B6459;--mr-ligne:#E2DCD2;--mr-blanc:#FBF9F5;--sheet-w:820px;
+  --font-ko:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  --font-en:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{font-family:var(--font-ko);background:var(--mr-noir);color:var(--mr-encre);line-height:1.6;
+  background-image:radial-gradient(circle at 50% -10%, #1c1c1c 0%, #0F0F0F 60%);min-height:100vh;-webkit-font-smoothing:antialiased;}
+.en{font-family:var(--font-en);}
+.toolbar{position:sticky;top:0;z-index:50;background:rgba(15,15,15,.86);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(226,220,210,.10);}
+.toolbar-inner{max-width:var(--sheet-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+.brand-mini{display:flex;align-items:center;gap:10px;color:var(--mr-ivoire);text-decoration:none;font-family:var(--font-en);font-weight:800;letter-spacing:.02em;font-size:15px;}
+.brand-mini .dot{width:9px;height:9px;border-radius:50%;background:var(--mr-rouge);display:inline-block;}
+.brand-mini:hover{opacity:.85;}
+.tool-actions{display:flex;gap:8px;}
+.tbtn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(226,220,210,.22);color:var(--mr-ivoire);font-family:var(--font-en);font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:8px 13px;border-radius:999px;cursor:pointer;text-decoration:none;transition:.16s;}
+.tbtn:hover{border-color:var(--mr-rouge);color:#fff;background:rgba(200,16,46,.10);}
+.tbtn svg{width:14px;height:14px;}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:var(--mr-encre);color:var(--mr-ivoire);padding:11px 20px;border-radius:8px;font-size:13.5px;border-left:3px solid var(--mr-rouge);opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 12px 40px rgba(0,0,0,.5);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.datenav{max-width:var(--sheet-w);margin:22px auto 0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+.datenav a,.datenav span{display:inline-flex;align-items:center;gap:8px;color:rgba(247,243,236,.55);text-decoration:none;font-size:13.5px;font-weight:500;transition:.16s;}
+.datenav a:hover{color:var(--mr-ivoire);}
+.datenav .today{font-family:var(--font-en);font-weight:700;letter-spacing:.06em;color:var(--mr-rouge);font-size:13px;border:1px solid rgba(200,16,46,.4);padding:5px 14px;border-radius:999px;}
+.datenav .disabled{opacity:.25;pointer-events:none;}
+.chev{width:16px;height:16px;}
+.sheet{max-width:var(--sheet-w);margin:22px auto 60px;background:var(--mr-ivoire);border-radius:4px;box-shadow:0 40px 90px -30px rgba(0,0,0,.65);overflow:hidden;}
+.sheet-pad{padding:56px 64px 48px;}
+.masthead{border-bottom:2px solid var(--mr-encre);padding-bottom:22px;margin-bottom:8px;}
+.kicker{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.34em;font-size:11px;font-weight:700;color:var(--mr-rouge);margin-bottom:14px;}
+.masthead h1{font-size:34px;font-weight:800;letter-spacing:-.01em;color:var(--mr-encre);line-height:1.2;}
+.masthead h1 .em{color:var(--mr-rouge);}
+.masthead-meta{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;flex-wrap:wrap;gap:8px;}
+.publisher{font-size:13.5px;color:var(--mr-gris);font-weight:500;}
+.publisher b{color:var(--mr-encre);font-weight:700;}
+.pubdate{font-family:var(--font-en);font-size:14px;font-weight:600;color:var(--mr-encre);letter-spacing:.02em;}
+.pubdate .dow{color:var(--mr-rouge);}
+.section{margin-top:44px;}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.section-emoji{font-size:22px;line-height:1;}
+.section-head h2{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--mr-encre);}
+.section-head .en-tag{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.22em;font-size:10.5px;font-weight:700;color:var(--mr-gris);margin-left:2px;}
+.section-head .count{margin-left:auto;font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--mr-rouge);letter-spacing:.04em;}
+.section-rule{height:2px;background:var(--mr-rouge);width:100%;margin-bottom:4px;}
+.item{padding:26px 0;border-bottom:1px solid var(--mr-ligne);}
+.item:last-child{border-bottom:none;}
+.item-num{font-family:var(--font-en);font-weight:900;font-size:13px;color:var(--mr-rouge);letter-spacing:.02em;margin-bottom:9px;display:inline-block;}
+.item-body h3{font-size:18.5px;font-weight:700;line-height:1.42;color:var(--mr-encre);margin-bottom:10px;letter-spacing:-.005em;}
+.item-body h3 a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--mr-rouge),var(--mr-rouge));background-size:0% 1.5px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s;}
+.item-body h3 a:hover{background-size:100% 1.5px;color:var(--mr-rouge-deep);}
+.item-summary{font-size:14.5px;line-height:1.62;color:#2c2a27;}
+.item-meta{margin-top:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;}
+.item-meta .src{font-weight:700;color:var(--mr-encre);}
+.item-meta .sep{color:var(--mr-ligne);}
+.item-meta .date{font-family:var(--font-en);color:var(--mr-gris);font-weight:500;}
+.item-meta .readmore{margin-left:auto;font-family:var(--font-en);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mr-rouge);text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
+.item-meta .readmore:hover{color:var(--mr-rouge-deep);gap:7px;}
+.item-meta .readmore svg{width:12px;height:12px;}
+.sheet-foot{border-top:2px solid var(--mr-encre);margin-top:36px;padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.sig{font-size:12px;color:var(--mr-gris);letter-spacing:.01em;}
+.sig b{color:var(--mr-encre);font-family:var(--font-en);letter-spacing:.04em;font-weight:800;}
+.sig .em{color:var(--mr-rouge);}
+.foot-note{font-size:11px;color:var(--mr-gris);font-family:var(--font-en);letter-spacing:.03em;}
+.bottomnav{max-width:var(--sheet-w);margin:0 auto 70px;display:flex;gap:14px;padding:0 24px;}
+.bnav-card{flex:1;text-decoration:none;border:1px solid rgba(226,220,210,.14);border-radius:8px;padding:16px 20px;transition:.16s;}
+.bnav-card:hover{border-color:var(--mr-rouge);background:rgba(200,16,46,.06);}
+.bnav-card .dir{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:700;color:rgba(247,243,236,.45);margin-bottom:5px;}
+.bnav-card .t{color:var(--mr-ivoire);font-size:14px;font-weight:600;font-family:var(--font-en);}
+.bnav-card.next{text-align:right;}
+.bnav-card.disabled{opacity:.25;pointer-events:none;}
+@media (max-width:720px){
+  .sheet-pad{padding:36px 24px 32px;}
+  .datenav,.bottomnav{padding:0 16px;}
+  .masthead h1{font-size:26px;}
+  .item-meta .readmore{margin-left:0;}
+  .toolbar-inner{padding:12px 16px;}
+  .tbtn .lbl{display:none;}
+  .tbtn{padding:8px;}
+}
+@media print{
+  body{background:#fff;background-image:none;}
+  .toolbar,.datenav,.bottomnav,.toast,.item-meta .readmore{display:none!important;}
+  .sheet{box-shadow:none;margin:0;max-width:100%;border-radius:0;}
+  .sheet-pad{padding:0;}
+  .item{break-inside:avoid;page-break-inside:avoid;}
+  .section-head h2,.masthead h1{break-after:avoid;}
+  a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <a class="brand-mini en" href="index.html"><span class="dot"></span>&nbsp;DAILY&nbsp;BRIEF</a>
+    <div class="tool-actions">
+      <a class="tbtn" href="index.html" title="전체 아카이브">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5 12 3l9 6.5V21H3z"/><path d="M9 21v-7h6v7"/></svg>
+        <span class="lbl">아카이브</span>
+      </a>
+      <button class="tbtn" onclick="window.print()" title="인쇄">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>
+        <span class="lbl">인쇄</span>
+      </button>
+      <button class="tbtn" id="shareBtn" title="공유 링크 복사">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span class="lbl">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="datenav">
+  <a href="briefing-2026-12-01.html">
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    전날 · 12.01 (화)
+  </a>
+  <span class="today en">TODAY · 2026-12-02</span>
+  <span class="disabled">
+    다음 없음
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+  </span>
+</nav>
+
+<main class="sheet">
+<div class="sheet-pad">
+
+  <div class="masthead">
+    <div class="kicker en">Daily Brief · Design · AI · AX · FDE</div>
+    <h1>Daily <span class="em">Brief</span></h1>
+    <div class="masthead-meta">
+      <div class="publisher">오늘의 트랙 · <b>디자인 · AI</b></div>
+      <div class="pubdate en">2026-12-02 <span class="dow">(수)</span></div>
+    </div>
+  </div>
+
+  <section class="section track-design">
+    <div class="section-head">
+      <span class="section-emoji">🎨</span>
+      <h2>디자인</h2>
+      <span class="en-tag">Design</span>
+      <span class="count en">05</span>
+    </div>
+    <div class="section-rule"></div>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—01</span>
+        <h3><a href="https://blog.naver.com/designpress2016/224498628393?fromRss=true&amp;trackingCode=rss" target="_blank" rel="noopener">볼로냐의 방에서 그린 병과 화병, 더현대 서울 〈조르조 모란디〉</a></h3>
+        <p class="item-summary">디자인프레스에 따르면 20세기 이탈리아 화가 조르조 모란디(Giorgio Morandi, 1890–1964)의 특별전 〈조르조 모란디〉가 2026년 11월 21일부터 2027년 3월 1일까지 더현대 서울 ALT.1에서 열리며, 2014년 국립현대미술관 덕수궁관 전시 이후 12년 만에 국내에서 다시 만나는 대규모 전시로 유화와 에칭, 드로잉, 수채화 등 원작 80여 점이 모였다. 모란디 미술관(Museo Morandi)과 전시 기획사 하지가 공동 기획한 전시는 생애를 연대순으로 나열하는 대신 여덟 개의 주제로 구성했고, 첫 섹션 ‘세상을 품은 방’에는 실제 사용했던 팔레트와 붓, 안료와 함께 사물의 위치를 연필로 표시해 둔 노란 종이가 놓였으며 ‘시간의 변주’에서는 거의 같은 구도로 그린 두 작품을 나란히 비교할 수 있다. 중고 시장에서 구한 평범한 물건의 위치와 간격을 바꿔가며 화면의 균형을 살핀 그의 작업 방식은, 레이아웃과 여백을 다루는 디자이너에게 같은 요소의 배치만으로 화면이 어떻게 달라지는지 보여준다.</p>
+        <div class="item-meta">
+          <span class="src">디자인프레스</span><span class="sep">·</span><span class="date en">2026-11-30</span><a class="readmore en" href="https://blog.naver.com/designpress2016/224498628393?fromRss=true&amp;trackingCode=rss" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—02</span>
+        <h3><a href="https://blog.naver.com/designpress2016/224498775607?fromRss=true&amp;trackingCode=rss" target="_blank" rel="noopener">에어컨 없이 시원할 수 있을까, 뮌헨 건축박물관 〈냉방: 쾌적함과 기후변화 사이의 건축〉</a></h3>
+        <p class="item-summary">디자인프레스에 따르면 독일 뮌헨의 피나코테크 데어 모데르네(Pinakothek der Moderne)에 위치한 뮌헨공과대학교 건축박물관(Architekturmuseum der TUM)이 지난 11월 19일 개막해 2027년 5월 23일까지 전시 〈냉방: 쾌적함과 기후변화 사이의 건축(Air Conditioned: Architecture Between Comfort and Climate Change)〉을 열며, 건물을 더 효율적으로 냉방하는 방법에 앞서 왜 이토록 많은 냉방을 필요로 하는 건물을 짓게 되었는지를 묻는다. 기획자 카라 헬-파이퍼(Cara Hähl-Pfeifer)와 제바스티안 C. 코트(Sebastian C. Koth)는 열적 쾌적함의 측정 기준에서 냉방의 상품화, 기술적 의존, 기후 적응형 설계, 냉방의 사회적 불평등까지 다섯 가지 관점으로 주제를 펼쳤고, 1954년 미국 텍사스의 &#x27;오스틴 에어컨 빌리지(Austin Air Conditioned Village)&#x27;와 1960년대 에어컨 광고, 전시장이 자리한 건물의 실제 기계실과 환기 설비까지 자료로 끌어들였다. 깊은 처마와 차양, 자연 환기처럼 기계 설비에 의존하기 전에 기후와 관계를 맺는 설계를 제안하는 만큼, 유리 파사드의 미학과 에너지 사이에서 고민하는 공간·건축 디자이너가 볼 만하다.</p>
+        <div class="item-meta">
+          <span class="src">디자인프레스</span><span class="sep">·</span><span class="date en">2026-11-30</span><a class="readmore en" href="https://blog.naver.com/designpress2016/224498775607?fromRss=true&amp;trackingCode=rss" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—03</span>
+        <h3><a href="https://blog.naver.com/designpress2016/224498024857?fromRss=true&amp;trackingCode=rss" target="_blank" rel="noopener">종이 날개로 만든 트리, 카스텔바작 × 갤러리 라파예트의 크리스마스</a></h3>
+        <p class="item-summary">디자인프레스에 따르면 프랑스 패션 디자이너이자 아티스트 장-샤를 드 카스텔바작(Jean-Charles de Castelbajac)이 올해 갤러리 라파예트 파리 오스만(Galeries Lafayette Paris Haussmann)의 크리스마스 장식을 맡아, ‘오 쾨르 드 노엘(Au Cœur de Noël)’이라는 주제로 쇼윈도와 건물 외관, 돔 아래 트리 설치물은 물론 오브제와 의상, 드로잉, 콜라주, 음악을 아우르는 프로젝트를 1년여의 준비 기간을 거쳐 완성했다. 돔 아래에는 전통적인 트리 대신 작가가 직접 손으로 오려낸 종이 날개가 모여 이루는 거대한 구조물이 설치됐고, 쇼윈도는 직접 자르고 붙이는 작업을 위해 다수의 참여자와 여러 아틀리에가 참여해 전부 수작업으로 완성됐으며, 침엽수 대신 날개를 택한 발상은 전통성을 무시했다는 비평과 SNS상의 실망감도 불러왔다. 종이와 판지, 펠트로 어린 시절의 만들기 놀이를 떠올리게 한 이 작업은, 매년 반복되는 시즌 비주얼을 어디까지 새로 정의할 수 있는지 디스플레이 디자이너에게 질문을 던진다.</p>
+        <div class="item-meta">
+          <span class="src">디자인프레스</span><span class="sep">·</span><span class="date en">2026-11-30</span><a class="readmore en" href="https://blog.naver.com/designpress2016/224498024857?fromRss=true&amp;trackingCode=rss" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—04</span>
+        <h3><a href="https://www.dezeen.com/2026/12/01/pantone-colour-of-the-year-2027-aqua-splash/" target="_blank" rel="noopener">팬톤 2027 올해의 색은 청록빛 &#x27;Aqua Splash&#x27;</a></h3>
+        <p class="item-summary">Dezeen에 따르면 팬톤 컬러 연구소(Pantone Colour Institute)가 2027년 올해의 색으로 파랑과 초록이 섞인 Pantone 14-4812 Aqua Splash를 발표하며 이 색을 스크린 기반 문화와 AI에 대한 해독제로 내세웠고, 깊이 디지털화된 세상에서 동기를 부여하고 집중을 날카롭게 하는 색이라고 설명했다. 1999년부터 매년 다음 해의 분위기를 담은 색을 골라 온 연구소는 스크린 기반 문화와 AI가 정서 지능에 도전하고 있다며 바다와 폭포, 분수의 치유력을 끌어오기 위해 물을 연상시키는 색을 골랐다고 밝혔고, 발표를 기념해 12월 3일 마이애미 디자인 위크에 맞춰 마이애미 루벨 미술관(Rubell Museum)에서 하루 동안 전시를 연다. 지난해 흰색 Cloud Dancer, 그 전해 갈색 Mocha Mousse에 이어 마음챙김을 강조하는 흐름이 이어진 만큼, 2027년 팔레트와 브랜드 컬러를 잡는 디자이너가 참고할 만하다.</p>
+        <div class="item-meta">
+          <span class="src">Dezeen</span><span class="sep">·</span><span class="date en">2026-12-01</span><a class="readmore en" href="https://www.dezeen.com/2026/12/01/pantone-colour-of-the-year-2027-aqua-splash/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—05</span>
+        <h3><a href="https://www.itsnicethat.com/articles/saint-urbain-masani-pizza-graphic-design-branding-011226" target="_blank" rel="noopener">세 아이 이름을 딴 피자집, Saint-Urbain의 Masani Pizza 브랜딩</a></h3>
+        <p class="item-summary">It&#x27;s Nice That에 따르면 2014년부터 인스타그램 계정 @foodbabyny를 운영해 온 푸드 인플루언서 Mike Chau와 아내 Alexandra가 올해 초 뉴욕 퀸스 Forest Hills의 동네 피자집 Lillian Pizzeria를 사들여 세 자녀 Matty, Sammy, Nicky에서 따온 Masani로 이름을 바꿨고, 아이덴티티는 Saint-Urbain의 창립자이자 크리에이티브 디렉터 Alex Ostroff가 맡았다. 빈티지 McPizza, Jack in the Box, Pizza Hut 같은 음식 노스탤지어와 뉴욕 사이니지, Forest Hills Stadium 포스터를 참조하되 손으로 그린 워드마크와 MP 모노그램, Pangram Pangram의 PP Neue York Normal에 Typejockeys의 Firelli Bold와 Heavyweight의 HW Animo R350을 짝지었고, 세 아이의 일러스트는 이제 건물 옆면에 걸렸다. 기사가 어쩌면 가장 의미 있는 결정으로 꼽은 것은 옛 Lillian Pizza 간판을 버리지 않고 Masani Pizza로 고쳐 과거와 현재, 미래를 잇는 선택이었는데, 노스탤지어를 베끼지 않고 고유하게 리믹스하려는 식음료 브랜딩 디자이너가 참고할 만하다.</p>
+        <div class="item-meta">
+          <span class="src">It&#x27;s Nice That</span><span class="sep">·</span><span class="date en">2026-12-01</span><a class="readmore en" href="https://www.itsnicethat.com/articles/saint-urbain-masani-pizza-graphic-design-branding-011226" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section track-ai">
+    <div class="section-head">
+      <span class="section-emoji">🤖</span>
+      <h2>AI</h2>
+      <span class="en-tag">Artificial Intelligence</span>
+      <span class="count en">05</span>
+    </div>
+    <div class="section-rule"></div>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—01</span>
+        <h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217977" target="_blank" rel="noopener">검색 대신 개인 비서로, 구글 내부 로드맵 ‘개인 지식 에이전트’</a></h3>
+        <p class="item-summary">AI타임스에 따르면 비즈니스 인사이더는 30일(현지시간) 리즈 리드 구글 검색 총괄이 지난 10월 일부 직원에게 2027년 이후 검색의 발전 방향을 담은 내부 로드맵을 공유했다고 보도했으며, 핵심은 검색엔진과 챗봇, 개인 비서를 결합한 &#x27;개인 지식 에이전트(personal knowledge agent)&#x27;다. 개인화 콘텐츠 서비스 &#x27;디스커버(Discover)&#x27;를 AI 중심으로 재설계해 언론사와 창작자의 콘텐츠를 추천하던 데서 AI가 필요한 콘텐츠까지 직접 생성하는 방향이 제시됐고, 내부 문서에는 &quot;아직 아무도 해당 주제에 관해 글을 쓰지 않았더라도&quot; AI가 정보를 제공한다는 방향이 담겼다. 구글은 언론사와 창작자의 콘텐츠를 차별화 요소로 유지하겠다는 방침이지만 창작자들이 콘텐츠 생산 영역에서도 구글과 경쟁해야 할 수 있는 만큼, 콘텐츠와 비주얼을 만드는 디자이너도 검색 유입 구조의 변화를 지켜볼 필요가 있다.</p>
+        <div class="item-meta">
+          <span class="src">AI타임스</span><span class="sep">·</span><span class="date en">2026-12-02</span><a class="readmore en" href="https://www.aitimes.com/news/articleView.html?idxno=217977" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—02</span>
+        <h3><a href="https://byline.network/2026/12/30-640/" target="_blank" rel="noopener">AWS, 에이전트와 함께 쓰는 문서·시트·슬라이드 ‘퀵’으로 오피스 시장 재도전</a></h3>
+        <p class="item-summary">바이라인네트워크에 따르면 아마존웹서비스(AWS)가 30일(현지시간) 미국 라스베이거스에서 열린 ‘AWS 리인벤트 2026’에서 AI 업무 공간 AWS 퀵의 업데이트를 발표하며 AI 네이티브 생산성 도구 퀵 독스(Quick Docs)·퀵 시트(Quick Sheets)·퀵 슬라이드(Quick Slides)를 선보였다. 사람과 에이전트가 초안부터 최종본까지 클라우드에서 함께 작업하도록 설계돼 에이전트가 문서 안에서 댓글을 남기거나 답하고 변경 내용 추적으로 수정할 수 있으며, 퀵에는 자체 커서도 제공돼 에이전트가 어느 위치에서 작업하고 있는지 언제든 확인할 수 있다. AWS는 2014년 ‘워크독스(WorkDocs)’로 오피스 시장에 도전했다가 2025년 서비스를 종료한 바 있는데, 에이전트에게 별도의 커서를 주어 작업 위치를 보이게 한 이번 설계는 사람과 AI가 한 화면에서 협업하는 인터페이스를 고민하는 디자이너가 눈여겨볼 만하다.</p>
+        <div class="item-meta">
+          <span class="src">바이라인네트워크</span><span class="sep">·</span><span class="date en">2026-12-01</span><a class="readmore en" href="https://byline.network/2026/12/30-640/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—03</span>
+        <h3><a href="https://www.aitimes.com/news/articleView.html?idxno=217996" target="_blank" rel="noopener">200달러로 선물 5개, 메타 AI 에이전트 ‘뮤즈’의 쇼핑 실험</a></h3>
+        <p class="item-summary">AI타임스에 따르면 로이터가 30일(현지시간) 메타의 AI 에이전트 &#x27;뮤즈(Muse)&#x27;에 200달러의 예산을 주고 가상의 가족 5명을 위한 크리스마스 선물을 구매하도록 한 실험 결과를 공개했으며, 뮤즈는 예산 범위에서 선물 5개를 구매하는 데 성공했지만 11차례 난관에 부딪혔고 지정된 기한까지 배송된 상품은 2개에 그쳤다. 뮤즈는 운동화 가격 상한선을 60달러로 설정한 뒤 스케쳐스 제품만 추천했고, 아마존은 메타에 자사 사이트를 뮤즈의 서비스 대상에서 제외하도록 요청했으며, 뮤즈는 얼타에서 세차례 구매에 실패한 뒤 세포라에서 상품을 구매했다. 소비자에게 가장 적합한 상품이 아니라 접근과 결제가 가능한 쇼핑몰의 상품을 우선 추천할 가능성이 지적된 만큼, AI 에이전트가 대신 고르는 커머스 화면을 고민하는 디자이너가 참고할 만하다.</p>
+        <div class="item-meta">
+          <span class="src">AI타임스</span><span class="sep">·</span><span class="date en">2026-12-02</span><a class="readmore en" href="https://www.aitimes.com/news/articleView.html?idxno=217996" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—04</span>
+        <h3><a href="https://www.theverge.com/tech/1048174/google-android-17-december-update-drop-sign-to-text-asl" target="_blank" rel="noopener">카메라로 수어를 글자로, 안드로이드 12월 업데이트로 ‘sign-to-text’ 확대</a></h3>
+        <p class="item-summary">The Verge에 따르면 구글이 8월 Pixel 11 시리즈와 함께 공개한 접근성 기능 sign-to-text는 휴대폰 카메라로 미국 수어(American Sign Language)를 실시간 텍스트로 옮겨 타이핑이나 받아쓰기의 대안이 되는 기능으로, 그동안 Pixel 11 라인업 전용이었지만 December Android Drop의 Gboard 업데이트를 통해 이번 달 더 많은 기기에서 쓸 수 있게 된다. 같은 업데이트로 Google Photos의 video maker에는 새 편집 도구와 큐레이션된 템플릿·사운드트랙이 더해지고, Android 17 December release에는 색조 슬라이더와 natural, soft, bright, bold 강도 옵션 같은 개인화 설정, 폴더블용 top app window handle이 들어간다. 입력 수단을 키보드와 음성에서 몸짓까지 넓히는 변화라, 접근성을 고려한 입력·인터페이스를 설계하는 디자이너가 살펴볼 만하다.</p>
+        <div class="item-meta">
+          <span class="src">The Verge</span><span class="sep">·</span><span class="date en">2026-12-02</span><a class="readmore en" href="https://www.theverge.com/tech/1048174/google-android-17-december-update-drop-sign-to-text-asl" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—05</span>
+        <h3><a href="https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/" target="_blank" rel="noopener">파산한 Character.AI, 미국 계정 2100만개 데이터 1000만달러 매각 앞둬</a></h3>
+        <p class="item-summary">TechCrunch에 따르면 파산한 챗봇 기업 Character.AI가 사용자 대화와 IP 주소, 위치 메타데이터, 일부 계정에 부여된 내부 위험 점수를 포함한 미국 계정 2100만개의 데이터를 경매에 내놓았고, 지금까지 공개된 유일한 입찰자는 Character.AI가 입찰을 선택하기 하루 전 델라웨어에 설립된 익명의 Smirks and Pangs Acquisition LLC로 1000만달러를 제시했다. 노스캐롤라이나 법무장관 Jeff Jackson과 다른 법무장관 41명은 앞서 데이터가 팔리면 구매자가 Character.AI의 개인정보 처리방침을 지킬 필요가 없다며 매각에 반대 의견을 냈고, 이 서비스에는 10대 210만명을 포함한 사용자들이 있었으며 많은 사용자가 챗봇을 치료사나 연인, 가까운 상대처럼 대했다. 회사가 문을 닫으면 대화 데이터가 어디로 가는지가 쟁점이 된 만큼, AI 캐릭터·챗봇 서비스를 기획하는 디자이너가 데이터 처리와 동의 설계를 함께 점검할 시점이다.</p>
+        <div class="item-meta">
+          <span class="src">TechCrunch</span><span class="sep">·</span><span class="date en">2026-12-02</span><a class="readmore en" href="https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="sheet-foot">
+    <div class="sig"><b>DAILY BRIEF</b> · 매일 아침 큐레이션 <span class="em">·</span> Design · AI · AX · FDE</div>
+    <div class="foot-note en">Archived · Daily Brief · 2026-12-02</div>
+  </div>
+
+</div>
+</main>
+
+<nav class="bottomnav">
+  <a class="bnav-card" href="briefing-2026-12-01.html">
+    <div class="dir en">‹ PREV</div>
+    <div class="t">2026-12-01 (화)</div>
+  </a>
+  <a class="bnav-card next disabled" href="#">
+    <div class="dir en">NEXT ›</div>
+    <div class="t">최신 브리핑</div>
+  </a>
+</nav>
+
+<div class="toast" id="toast">공유 링크가 복사됐습니다</div>
+
+<script>
+document.getElementById('shareBtn').addEventListener('click',function(){
+  var url=window.location.href;
+  var done=function(){
+    var t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},2200);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(done);
+  }else{done();}
+});
+</script>
+</body>
+</html>
