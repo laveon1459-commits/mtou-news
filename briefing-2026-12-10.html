@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief · 2026-12-10 (목)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --mr-noir:#0F0F0F;--mr-rouge:#C8102E;--mr-rouge-deep:#7A0C1C;--mr-ivoire:#F7F3EC;
+  --mr-encre:#1A1A1A;--mr-gris:#6B6459;--mr-ligne:#E2DCD2;--mr-blanc:#FBF9F5;--sheet-w:820px;
+  --font-ko:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  --font-en:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{font-family:var(--font-ko);background:var(--mr-noir);color:var(--mr-encre);line-height:1.6;
+  background-image:radial-gradient(circle at 50% -10%, #1c1c1c 0%, #0F0F0F 60%);min-height:100vh;-webkit-font-smoothing:antialiased;}
+.en{font-family:var(--font-en);}
+.toolbar{position:sticky;top:0;z-index:50;background:rgba(15,15,15,.86);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(226,220,210,.10);}
+.toolbar-inner{max-width:var(--sheet-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+.brand-mini{display:flex;align-items:center;gap:10px;color:var(--mr-ivoire);text-decoration:none;font-family:var(--font-en);font-weight:800;letter-spacing:.02em;font-size:15px;}
+.brand-mini .dot{width:9px;height:9px;border-radius:50%;background:var(--mr-rouge);display:inline-block;}
+.brand-mini:hover{opacity:.85;}
+.tool-actions{display:flex;gap:8px;}
+.tbtn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(226,220,210,.22);color:var(--mr-ivoire);font-family:var(--font-en);font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:8px 13px;border-radius:999px;cursor:pointer;text-decoration:none;transition:.16s;}
+.tbtn:hover{border-color:var(--mr-rouge);color:#fff;background:rgba(200,16,46,.10);}
+.tbtn svg{width:14px;height:14px;}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:var(--mr-encre);color:var(--mr-ivoire);padding:11px 20px;border-radius:8px;font-size:13.5px;border-left:3px solid var(--mr-rouge);opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 12px 40px rgba(0,0,0,.5);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.datenav{max-width:var(--sheet-w);margin:22px auto 0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+.datenav a,.datenav span{display:inline-flex;align-items:center;gap:8px;color:rgba(247,243,236,.55);text-decoration:none;font-size:13.5px;font-weight:500;transition:.16s;}
+.datenav a:hover{color:var(--mr-ivoire);}
+.datenav .today{font-family:var(--font-en);font-weight:700;letter-spacing:.06em;color:var(--mr-rouge);font-size:13px;border:1px solid rgba(200,16,46,.4);padding:5px 14px;border-radius:999px;}
+.datenav .disabled{opacity:.25;pointer-events:none;}
+.chev{width:16px;height:16px;}
+.sheet{max-width:var(--sheet-w);margin:22px auto 60px;background:var(--mr-ivoire);border-radius:4px;box-shadow:0 40px 90px -30px rgba(0,0,0,.65);overflow:hidden;}
+.sheet-pad{padding:56px 64px 48px;}
+.masthead{border-bottom:2px solid var(--mr-encre);padding-bottom:22px;margin-bottom:8px;}
+.kicker{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.34em;font-size:11px;font-weight:700;color:var(--mr-rouge);margin-bottom:14px;}
+.masthead h1{font-size:34px;font-weight:800;letter-spacing:-.01em;color:var(--mr-encre);line-height:1.2;}
+.masthead h1 .em{color:var(--mr-rouge);}
+.masthead-meta{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;flex-wrap:wrap;gap:8px;}
+.publisher{font-size:13.5px;color:var(--mr-gris);font-weight:500;}
+.publisher b{color:var(--mr-encre);font-weight:700;}
+.pubdate{font-family:var(--font-en);font-size:14px;font-weight:600;color:var(--mr-encre);letter-spacing:.02em;}
+.pubdate .dow{color:var(--mr-rouge);}
+.section{margin-top:44px;}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.section-emoji{font-size:22px;line-height:1;}
+.section-head h2{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--mr-encre);}
+.section-head .en-tag{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.22em;font-size:10.5px;font-weight:700;color:var(--mr-gris);margin-left:2px;}
+.section-head .count{margin-left:auto;font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--mr-rouge);letter-spacing:.04em;}
+.section-rule{height:2px;background:var(--mr-rouge);width:100%;margin-bottom:4px;}
+.item{padding:26px 0;border-bottom:1px solid var(--mr-ligne);}
+.item:last-child{border-bottom:none;}
+.item-num{font-family:var(--font-en);font-weight:900;font-size:13px;color:var(--mr-rouge);letter-spacing:.02em;margin-bottom:9px;display:inline-block;}
+.item-body h3{font-size:18.5px;font-weight:700;line-height:1.42;color:var(--mr-encre);margin-bottom:10px;letter-spacing:-.005em;}
+.item-body h3 a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--mr-rouge),var(--mr-rouge));background-size:0% 1.5px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s;}
+.item-body h3 a:hover{background-size:100% 1.5px;color:var(--mr-rouge-deep);}
+.item-summary{font-size:14.5px;line-height:1.62;color:#2c2a27;}
+.item-meta{margin-top:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;}
+.item-meta .src{font-weight:700;color:var(--mr-encre);}
+.item-meta .sep{color:var(--mr-ligne);}
+.item-meta .date{font-family:var(--font-en);color:var(--mr-gris);font-weight:500;}
+.item-meta .readmore{margin-left:auto;font-family:var(--font-en);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mr-rouge);text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
+.item-meta .readmore:hover{color:var(--mr-rouge-deep);gap:7px;}
+.item-meta .readmore svg{width:12px;height:12px;}
+.sheet-foot{border-top:2px solid var(--mr-encre);margin-top:36px;padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.sig{font-size:12px;color:var(--mr-gris);letter-spacing:.01em;}
+.sig b{color:var(--mr-encre);font-family:var(--font-en);letter-spacing:.04em;font-weight:800;}
+.sig .em{color:var(--mr-rouge);}
+.foot-note{font-size:11px;color:var(--mr-gris);font-family:var(--font-en);letter-spacing:.03em;}
+.bottomnav{max-width:var(--sheet-w);margin:0 auto 70px;display:flex;gap:14px;padding:0 24px;}
+.bnav-card{flex:1;text-decoration:none;border:1px solid rgba(226,220,210,.14);border-radius:8px;padding:16px 20px;transition:.16s;}
+.bnav-card:hover{border-color:var(--mr-rouge);background:rgba(200,16,46,.06);}
+.bnav-card .dir{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:700;color:rgba(247,243,236,.45);margin-bottom:5px;}
+.bnav-card .t{color:var(--mr-ivoire);font-size:14px;font-weight:600;font-family:var(--font-en);}
+.bnav-card.next{text-align:right;}
+.bnav-card.disabled{opacity:.25;pointer-events:none;}
+@media (max-width:720px){
+  .sheet-pad{padding:36px 24px 32px;}
+  .datenav,.bottomnav{padding:0 16px;}
+  .masthead h1{font-size:26px;}
+  .item-meta .readmore{margin-left:0;}
+  .toolbar-inner{padding:12px 16px;}
+  .tbtn .lbl{display:none;}
+  .tbtn{padding:8px;}
+}
+@media print{
+  body{background:#fff;background-image:none;}
+  .toolbar,.datenav,.bottomnav,.toast,.item-meta .readmore{display:none!important;}
+  .sheet{box-shadow:none;margin:0;max-width:100%;border-radius:0;}
+  .sheet-pad{padding:0;}
+  .item{break-inside:avoid;page-break-inside:avoid;}
+  .section-head h2,.masthead h1{break-after:avoid;}
+  a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <a class="brand-mini en" href="index.html"><span class="dot"></span>&nbsp;DAILY&nbsp;BRIEF</a>
+    <div class="tool-actions">
+      <a class="tbtn" href="index.html" title="전체 아카이브">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5 12 3l9 6.5V21H3z"/><path d="M9 21v-7h6v7"/></svg>
+        <span class="lbl">아카이브</span>
+      </a>
+      <button class="tbtn" onclick="window.print()" title="인쇄">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>
+        <span class="lbl">인쇄</span>
+      </button>
+      <button class="tbtn" id="shareBtn" title="공유 링크 복사">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span class="lbl">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="datenav">
+  <a href="briefing-2026-12-09.html">
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    전날 · 12.09 (수)
+  </a>
+  <span class="today en">TODAY · 2026-12-10</span>
+  <span class="disabled">
+    다음 없음
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+  </span>
+</nav>
+
+<main class="sheet">
+<div class="sheet-pad">
+
+  <div class="masthead">
+    <div class="kicker en">Daily Brief · Design · AI · AX · FDE</div>
+    <h1>Daily <span class="em">Brief</span></h1>
+    <div class="masthead-meta">
+      <div class="publisher">오늘의 트랙 · <b>디자인 · AI</b></div>
+      <div class="pubdate en">2026-12-10 <span class="dow">(목)</span></div>
+    </div>
+  </div>
+
+  <section class="section track-design">
+    <div class="section-head">
+      <span class="section-emoji">🎨</span>
+      <h2>디자인</h2>
+      <span class="en-tag">Design</span>
+      <span class="count en">05</span>
+    </div>
+    <div class="section-rule"></div>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—01</span>
+        <h3><a href="https://design.co.kr/article/184663/" target="_blank" rel="noopener">파리에서 온 편지처럼 꾸민 전시, 롯데뮤지엄 〈사랑을 담아, 미셸 들라크루아 드림〉</a></h3>
+        <p class="item-summary">월간디자인에 따르면 한불 수교 140주년을 기념해 롯데뮤지엄에서 1933년 파리에서 태어난 화가 미셸 들라크루아의 개인전 〈사랑을 담아, 미셸 들라크루아 드림〉이 2027년 3월 7일까지 열리며, 국내 최초 공개 신작 70여 점을 포함해 약 250점을 선보이는 역대 최대 규모의 회고전이다. 전시는 작가가 한국 관객에게 보내는 한 통의 편지라는 콘셉트로 ‘Dear, you’에서 시작해 ‘With Love,’로 끝나는 여섯 개 섹션으로 구성됐고, 전시장은 작가가 현재 거주하며 작업하는 노르망디의 가정집에서 영감을 얻어 분홍색과 연둣빛, 은은한 보랏빛 색채와 곡선형 벽면, 아치형 입구, 카펫과 책상, 선반으로 꾸몄다. 관람객이 작가에게 편지를 쓰면 전시가 끝난 뒤 작가에게 전달되는 공간도 마련했는데, 편지라는 하나의 콘셉트를 섹션 이름과 공간, 참여 프로그램까지 일관되게 끌고 간 연출은 전시·공간 디자이너가 참고할 만하다.</p>
+        <div class="item-meta">
+          <span class="src">월간디자인</span><span class="sep">·</span><span class="date en">2026-12-10</span><a class="readmore en" href="https://design.co.kr/article/184663/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—02</span>
+        <h3><a href="https://design.co.kr/article/184527/" target="_blank" rel="noopener">르메르 한남 스토어로 온 롤랑 토포르의 꿈, 특별전 〈Je Dors Beaucoup(나는 많이 잔다)〉</a></h3>
+        <p class="item-summary">월간디자인에 따르면 지난 10월 23일 파리 엘제비르(Elzévir) 부티크에서 처음 공개된 르메르의 특별전 〈Je Dors Beaucoup(나는 많이 잔다)〉가 서울 한남 플래그십 스토어에서 이어지며, 드로잉과 일러스트레이션부터 문학, 애니메이션, 영화까지 다양한 분야에서 활동한 프랑스 아티스트 롤랑 토포르(Roland Topor, 1938–1997)의 작품 세계를 ‘꿈’을 주제로 조명한다. 르메르의 공동 크리에이티브 디렉터 사라-린 트란(Sarah-Linh Tran)과 조스 오젠데(Jos Auzende)가 공동 큐레이팅했고, 블라우스와 스커트, 부츠, 스카프 등으로 구성된 캡슐 컬렉션은 하나의 퀼트를 스커트 혹은 담요로 쓸 수 있게 하거나 드로잉 속 인물의 형상을 패치워크 기법으로 입체적으로 구현했다. 공간 구성과 조각 작업에 참여한 프랑스 작가 카린 마르케스 페레이라(Karine Marques Ferreira)는 캡슐 컬렉션의 부츠 형태를 본뜬 대형 소파 세트를 만들었고, 관람객이 꿈과 주소를 엽서에 적으면 르메르가 보내주는 참여형 프로그램 〈Post Your Dream〉도 진행하는데, 평면 드로잉이 의상과 오브제, 공간으로 확장되는 과정은 패션·공간 디자이너가 살펴볼 만하다.</p>
+        <div class="item-meta">
+          <span class="src">월간디자인</span><span class="sep">·</span><span class="date en">2026-12-09</span><a class="readmore en" href="https://design.co.kr/article/184527/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—03</span>
+        <h3><a href="https://www.creativebloq.com/news/the-new-york-philharmonic-identity-aint-no-stuffy-orchestra-rebrand" target="_blank" rel="noopener">뉴욕 필하모닉, JKR과 만든 새 아이덴티티로 ‘뉴욕의 오케스트라’를 말하다</a></h3>
+        <p class="item-summary">Creative Bloq에 따르면 구스타보 두다멜(Gustavo Dudamel) 체제로 새 장을 연 뉴욕 필하모닉이 글로벌 브랜딩 에이전시 JKR과 함께 디지털 플랫폼부터 도시 곳곳의 캠페인까지 모든 접점에 걸친 새 아이덴티티를 공개했으며, 뉴욕이라는 도시 자체와 뉴욕 사람들을 하나로 묶는 오케스트라라는 두 가지 아이디어에서 출발했다. 미니멀했던 옛 로고를 다시 그린 새 워드마크는 지휘봉의 움직임에서 영감을 얻은 모션으로 프로그램과 일러스트레이션, 화면에 맞춰 유연하게 변하고, Commercial Type과 함께 1960년대 레너드 번스타인 시절 앨범 커버에서 가져온 맞춤 서체 NYP Display를 세리프체 Items와 짝지었다. 기존 흑백과 파란색 배색은 두다멜의 베네수엘라 뿌리에서 영감을 얻은 선명한 색 팔레트로 바뀌었는데, 기관의 유산과 지휘자 개인의 정체성을 함께 끌어와 새로운 관객에게 말을 거는 방식은 문화기관 리브랜딩을 맡는 디자이너가 참고할 만하다.</p>
+        <div class="item-meta">
+          <span class="src">Creative Bloq</span><span class="sep">·</span><span class="date en">2026-12-09</span><a class="readmore en" href="https://www.creativebloq.com/news/the-new-york-philharmonic-identity-aint-no-stuffy-orchestra-rebrand" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—04</span>
+        <h3><a href="https://www.itsnicethat.com/features/tove-jansson-moomins-atelier-illustration-spotlight-091226" target="_blank" rel="noopener">무민이 태어난 헬싱키 아틀리에, 토베 얀손과 창작 가족의 이야기</a></h3>
+        <p class="item-summary">It&#x27;s Nice That에 따르면 일반에 공개된 적 없는 토베 얀손(Tove Jansson)의 헬싱키 아틀리에를 찾은 이 기사는, 1914년에 태어나 2001년 86세로 세상을 떠난 그의 무민이 올해 81살이 됐으며 무민 세계가 한 사람의 상상만이 아니라 가족과 친구, 협업자가 함께한 거대한 공동 작업이었다고 짚었다. 어머니 Signe Hammarsten-Jansson은 핀란드 최초의 전문 우표 디자이너였고, 동생 Lars Jansson은 1957년 신문 연재만화를 공동 집필하다 1960년부터 1975년까지 혼자 맡았으며, 동반자인 그래픽 아티스트 Tuulikki Pietilä는 친구 Pentti Eistola와 함께 무민 책을 입체로 옮긴 정교한 디오라마 41점을 만들었다. 50년대에 시작된 Arabia와의 협업으로 나온 무민 머그는 90년대에 Kaj Franck의 Teema 머그로 재출시돼 세계적인 수집 수요를 낳았는데, 캐릭터 IP가 창작자 사후에도 가족과 협업 생태계 속에서 이어지는 구조는 일러스트레이터·캐릭터 디자이너가 곱씹을 만하다.</p>
+        <div class="item-meta">
+          <span class="src">It&#x27;s Nice That</span><span class="sep">·</span><span class="date en">2026-12-09</span><a class="readmore en" href="https://www.itsnicethat.com/features/tove-jansson-moomins-atelier-illustration-spotlight-091226" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—05</span>
+        <h3><a href="https://www.designboom.com/architecture/floating-ceramic-roof-jkmm-national-museum-finland-extension-helsinki/" target="_blank" rel="noopener">지붕 아래 세라믹 타일 5,000장 이상, JKMM의 핀란드 국립박물관 원형 파빌리온</a></h3>
+        <p class="item-summary">designboom에 따르면 헬싱키의 핀란드 국립박물관이 3년간의 리노베이션과 확장을 마치고 2027년 4월 3일 재개관하며, 7년 전 ‘Atlas’라는 제안으로 국제 설계 공모에서 이긴 JKMM Architects가 한 세기 된 역사 건물 옆에 원형 유리 파빌리온을 세웠다. 새 건축의 약 90%는 정원 아래에 있어 6,000㎡에 가까운 확장부가 지하 2개 층에 걸쳐 있고, 지름 43m·무게 약 1,400톤의 강철·콘크리트 지붕은 중앙 철근콘크리트 원통에서 뻗은 방사형 강철 트러스 12개가 받쳐 5m 높이의 프레임 없는 곡면 유리벽 위에 떠 있는 듯 보인다. 지붕 아랫면에는 하나에 20kg 가까운 수공 세라믹 타일 5,000장 이상이 하트와 클로버 모양을 엮은 패턴으로 깔려 해 질 녘 따뜻하게 빛나는데, 구조 해법과 장식 천장을 함께 설계해 옆 역사 건물의 프레스코와 시각적으로 호응하게 한 점은 건축·공간 디자이너가 눈여겨볼 만하다.</p>
+        <div class="item-meta">
+          <span class="src">designboom</span><span class="sep">·</span><span class="date en">2026-12-09</span><a class="readmore en" href="https://www.designboom.com/architecture/floating-ceramic-roof-jkmm-national-museum-finland-extension-helsinki/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section track-ai">
+    <div class="section-head">
+      <span class="section-emoji">🤖</span>
+      <h2>AI</h2>
+      <span class="en-tag">Artificial Intelligence</span>
+      <span class="count en">05</span>
+    </div>
+    <div class="section-rule"></div>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—01</span>
+        <h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218268" target="_blank" rel="noopener">셍슈 AI, 실시간 AI 아바타·영상 편집 모델 ‘비두 S3’ 가중치 공개</a></h3>
+        <p class="item-summary">AI타임스에 따르면 중국 셍슈 AI(ShengShu AI)는 7일(현지시간) 칭화대학교와 공동 개발한 영상 생성 모델 ‘비두 S3(Vidu S3)’의 가중치와 실행 코드를 공개했으며, 기술 보고서를 통해 소비자용 GPU로 1080p 해상도의 실시간 영상 생성이 가능하다고 밝혔다. ‘S3 아바타(Avatar)’는 음성과 텍스트 지시, 참조 이미지로 말하고 움직이는 디지털 캐릭터를 만들어 옷과 배경 교체나 새로운 행동을 실시간으로 지시할 수 있고, ‘S3 에디팅(Editing)’은 실시간 카메라 영상이나 기존 영상에서 원본의 동작과 카메라 움직임을 유지하면서 인물과 의상, 배경을 교체하거나 화풍을 바꾸고 특수효과를 더한다. 다만 모델 라이선스상 한국과 미국, 유럽연합(EU), 영국은 기본 라이선스 적용 대상에서 빠져 비상업적 용도라도 별도의 서면 허가를 받아야 하는데, 영상 생성 AI가 완성된 결과물을 만드는 도구에서 실시간으로 상호작용하는 도구로 옮겨가는 흐름과 함께 오픈웨이트라도 국내 사용 조건부터 확인해야 한다는 점을 영상·모션 디자이너가 챙겨 둘 만하다.</p>
+        <div class="item-meta">
+          <span class="src">AI타임스</span><span class="sep">·</span><span class="date en">2026-12-10</span><a class="readmore en" href="https://www.aitimes.com/news/articleView.html?idxno=218268" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—02</span>
+        <h3><a href="https://byline.network/2026/12/83904820348023/" target="_blank" rel="noopener">스케치하고 말로 고치는 결혼반지, 르호사의 주얼리 디자인 AI ‘크로마키’</a></h3>
+        <p class="item-summary">바이라인네트워크에 따르면 르호사의 주얼리 디자인 AI 플랫폼 ‘크로마키’는 원하는 반지 모양을 간단히 스케치하고 보석의 종류와 세팅 방식을 글로 설명하면 시안을 만들고, 마음에 들지 않는 부분은 AI와 대화하며 수정할 수 있으며, 예상 제작 단가를 알려주고 실제 제품 생산까지 연결한다. 김미진 대표는 친척이 운영해 온 48년 업력의 주얼리 제조사와 협력해 CAD 도면 40만건과 과거 제품별 생산 원가 데이터를 확보한 것을 차별점으로 꼽았고, 지금까지 패션·뷰티·엔터테인먼트 기업을 주요 고객사로 누적 14곳 정도에 공급했으며 내년 초 웨딩 주얼리부터 일반 소비자로 서비스를 넓힐 계획이다. 이미지 생성 시안에 실제 제작 도면과 원가 데이터를 붙여 디자인 단계에서 예상 단가까지 함께 보여주는 구조라, 제품·패키지 디자이너가 AI 도입을 설계할 때 참고할 만하다.</p>
+        <div class="item-meta">
+          <span class="src">바이라인네트워크</span><span class="sep">·</span><span class="date en">2026-12-09</span><a class="readmore en" href="https://byline.network/2026/12/83904820348023/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—03</span>
+        <h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218273" target="_blank" rel="noopener">구글, 기업용 ‘제미나이 에이전트’ 전 세계 출시…팀 동료처럼 일하는 AI ‘미니’ 공개</a></h3>
+        <p class="item-summary">AI타임스에 따르면 구글은 9일(현지시간) 지난 10월 공개한 기업용 제미나이 에이전트의 글로벌 출시를 시작했으며, 이용자가 업무 목표를 제시하면 AI가 작업 계획을 세우고 여러 애플리케이션을 오가며 결과물을 완성하고, 클라우드에서 실행돼 이용자가 컴퓨터를 꺼도 작업을 이어간다. 새로 공개한 팀용 미니(Minis)에는 독립적인 회사 이메일 주소와 워크스페이스 계정, 드라이브 저장 공간, 캘린더, 클라우드 컴퓨터까지 부여되고 공유받은 데이터만 이용하며, 기업 관리자는 앤트로픽의 모델을 쓰도록 설정할 수 있고 다음 주에는 오픈AI의 모델도 프리뷰로 제공된다. AI가 계정과 저장 공간을 가진 동료로 협업 도구 안에 들어오는 만큼, 디자인 팀도 어떤 자료를 공유하고 어떤 업무를 맡길지 기준을 먼저 세워 둘 필요가 있어 보인다.</p>
+        <div class="item-meta">
+          <span class="src">AI타임스</span><span class="sep">·</span><span class="date en">2026-12-10</span><a class="readmore en" href="https://www.aitimes.com/news/articleView.html?idxno=218273" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—04</span>
+        <h3><a href="https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/" target="_blank" rel="noopener">앤트로픽, 동료가 만든 아티팩트를 찾아 고쳐 쓰는 ‘Claude Explore’ 페이지 공개</a></h3>
+        <p class="item-summary">TechCrunch에 따르면 앤트로픽은 사용자가 원하는 것을 설명해 클로드로 만드는 문서, 대시보드, 작은 앱 같은 아티팩트(2024년 도입)를 같은 회사 동료가 찾아 자기 업무에 맞게 바꿔 쓸 수 있는 Claude Explore 페이지를 공개했고, 앤트로픽 직원과 다른 창작자들이 만든 작업을 누구나 둘러볼 수 있는 공개 페이지도 함께 열었다. 회사 페이지는 Team과 Enterprise 요금제 고객에게만 제공되고, 관리자는 특정 아티팩트를 눈에 띄게 걸 수 있으며, 아티팩트를 게시할 때 ‘Show on Explore’를 체크해야 조직 안에 노출되고, 웹과 데스크톱에서 베타로 EU와 영국을 제외한 전 세계에 제공된다. 기사는 OpenAI의 custom GPTs가 자리 잡지 못한 것과 달리 회사별 컬렉션이라 큰 공개 마켓에서 수천 개의 비슷한 앱을 뒤질 필요가 없다는 차이를 짚었는데, 팀이 만든 대시보드나 도구를 템플릿처럼 재사용하는 흐름은 사내 디자인 시스템을 운영하는 디자이너가 지켜볼 만하다.</p>
+        <div class="item-meta">
+          <span class="src">TechCrunch</span><span class="sep">·</span><span class="date en">2026-12-09</span><a class="readmore en" href="https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—05</span>
+        <h3><a href="https://www.dezeen.com/2026/12/09/nothing-ai-ear-note-earbuds-brutalism-walkman/" target="_blank" rel="noopener">브루탈리즘과 워크맨에서 가져온 디자인, Nothing의 첫 AI 제품 ‘Ear (note)’</a></h3>
+        <p class="item-summary">Dezeen에 따르면 영국 테크 기업 Nothing이 첫 AI 중심 제품으로 대화를 녹음하고 받아쓰고 정리하는 이어버드 Ear (note)를 출시했으며, 새 소프트웨어 Essentials 앱과 연동해 회의와 강의를 자동으로 받아쓰고 요약하며 다른 언어로 번역하거나 할 일 목록을 만든다. 케이스 Super Mic은 휴대폰을 꺼내거나 이어버드를 끼지 않아도 쓰는 탁상형 녹음기를 겸하고, Nothing이 브루탈리즘을 담았다고 밝힌 모서리 각진 알루미늄 절삭 형태에 클래식 워크맨을 참고한 촉감 있는 녹음·통화 버튼을 달았으며, 자주 쓰던 투명 케이스 대신 캡슐 모양의 투명 창 두 개만 남겼다. 칼 페이 CEO는 AI는 주어지는 맥락만큼만 유용한데 삶의 맥락 대부분은 말로 오가고 사라진다고 말했는데, 케이스의 LED 녹음 표시등처럼 프라이버시까지 형태로 드러내며 AI 기능을 익숙한 물건의 형태 언어로 풀어낸 사례라 프로덕트 디자이너가 참고할 만하다.</p>
+        <div class="item-meta">
+          <span class="src">Dezeen</span><span class="sep">·</span><span class="date en">2026-12-09</span><a class="readmore en" href="https://www.dezeen.com/2026/12/09/nothing-ai-ear-note-earbuds-brutalism-walkman/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="sheet-foot">
+    <div class="sig"><b>DAILY BRIEF</b> · 매일 아침 큐레이션 <span class="em">·</span> Design · AI · AX · FDE</div>
+    <div class="foot-note en">Archived · Daily Brief · 2026-12-10</div>
+  </div>
+
+</div>
+</main>
+
+<nav class="bottomnav">
+  <a class="bnav-card" href="briefing-2026-12-09.html">
+    <div class="dir en">‹ PREV</div>
+    <div class="t">2026-12-09 (수)</div>
+  </a>
+  <a class="bnav-card next disabled" href="#">
+    <div class="dir en">NEXT ›</div>
+    <div class="t">최신 브리핑</div>
+  </a>
+</nav>
+
+<div class="toast" id="toast">공유 링크가 복사됐습니다</div>
+
+<script>
+document.getElementById('shareBtn').addEventListener('click',function(){
+  var url=window.location.href;
+  var done=function(){
+    var t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},2200);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(done);
+  }else{done();}
+});
+</script>
+</body>
+</html>
