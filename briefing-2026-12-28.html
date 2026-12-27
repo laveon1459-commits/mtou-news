@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief · 2026-12-28 (월)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --mr-noir:#0F0F0F;--mr-rouge:#C8102E;--mr-rouge-deep:#7A0C1C;--mr-ivoire:#F7F3EC;
+  --mr-encre:#1A1A1A;--mr-gris:#6B6459;--mr-ligne:#E2DCD2;--mr-blanc:#FBF9F5;--sheet-w:820px;
+  --font-ko:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  --font-en:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{font-family:var(--font-ko);background:var(--mr-noir);color:var(--mr-encre);line-height:1.6;
+  background-image:radial-gradient(circle at 50% -10%, #1c1c1c 0%, #0F0F0F 60%);min-height:100vh;-webkit-font-smoothing:antialiased;}
+.en{font-family:var(--font-en);}
+.toolbar{position:sticky;top:0;z-index:50;background:rgba(15,15,15,.86);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(226,220,210,.10);}
+.toolbar-inner{max-width:var(--sheet-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+.brand-mini{display:flex;align-items:center;gap:10px;color:var(--mr-ivoire);text-decoration:none;font-family:var(--font-en);font-weight:800;letter-spacing:.02em;font-size:15px;}
+.brand-mini .dot{width:9px;height:9px;border-radius:50%;background:var(--mr-rouge);display:inline-block;}
+.brand-mini:hover{opacity:.85;}
+.tool-actions{display:flex;gap:8px;}
+.tbtn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(226,220,210,.22);color:var(--mr-ivoire);font-family:var(--font-en);font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:8px 13px;border-radius:999px;cursor:pointer;text-decoration:none;transition:.16s;}
+.tbtn:hover{border-color:var(--mr-rouge);color:#fff;background:rgba(200,16,46,.10);}
+.tbtn svg{width:14px;height:14px;}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:var(--mr-encre);color:var(--mr-ivoire);padding:11px 20px;border-radius:8px;font-size:13.5px;border-left:3px solid var(--mr-rouge);opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 12px 40px rgba(0,0,0,.5);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.datenav{max-width:var(--sheet-w);margin:22px auto 0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+.datenav a,.datenav span{display:inline-flex;align-items:center;gap:8px;color:rgba(247,243,236,.55);text-decoration:none;font-size:13.5px;font-weight:500;transition:.16s;}
+.datenav a:hover{color:var(--mr-ivoire);}
+.datenav .today{font-family:var(--font-en);font-weight:700;letter-spacing:.06em;color:var(--mr-rouge);font-size:13px;border:1px solid rgba(200,16,46,.4);padding:5px 14px;border-radius:999px;}
+.datenav .disabled{opacity:.25;pointer-events:none;}
+.chev{width:16px;height:16px;}
+.sheet{max-width:var(--sheet-w);margin:22px auto 60px;background:var(--mr-ivoire);border-radius:4px;box-shadow:0 40px 90px -30px rgba(0,0,0,.65);overflow:hidden;}
+.sheet-pad{padding:56px 64px 48px;}
+.masthead{border-bottom:2px solid var(--mr-encre);padding-bottom:22px;margin-bottom:8px;}
+.kicker{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.34em;font-size:11px;font-weight:700;color:var(--mr-rouge);margin-bottom:14px;}
+.masthead h1{font-size:34px;font-weight:800;letter-spacing:-.01em;color:var(--mr-encre);line-height:1.2;}
+.masthead h1 .em{color:var(--mr-rouge);}
+.masthead-meta{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;flex-wrap:wrap;gap:8px;}
+.publisher{font-size:13.5px;color:var(--mr-gris);font-weight:500;}
+.publisher b{color:var(--mr-encre);font-weight:700;}
+.pubdate{font-family:var(--font-en);font-size:14px;font-weight:600;color:var(--mr-encre);letter-spacing:.02em;}
+.pubdate .dow{color:var(--mr-rouge);}
+.section{margin-top:44px;}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.section-emoji{font-size:22px;line-height:1;}
+.section-head h2{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--mr-encre);}
+.section-head .en-tag{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.22em;font-size:10.5px;font-weight:700;color:var(--mr-gris);margin-left:2px;}
+.section-head .count{margin-left:auto;font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--mr-rouge);letter-spacing:.04em;}
+.section-rule{height:2px;background:var(--mr-rouge);width:100%;margin-bottom:4px;}
+.item{padding:26px 0;border-bottom:1px solid var(--mr-ligne);}
+.item:last-child{border-bottom:none;}
+.item-num{font-family:var(--font-en);font-weight:900;font-size:13px;color:var(--mr-rouge);letter-spacing:.02em;margin-bottom:9px;display:inline-block;}
+.item-body h3{font-size:18.5px;font-weight:700;line-height:1.42;color:var(--mr-encre);margin-bottom:10px;letter-spacing:-.005em;}
+.item-body h3 a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--mr-rouge),var(--mr-rouge));background-size:0% 1.5px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s;}
+.item-body h3 a:hover{background-size:100% 1.5px;color:var(--mr-rouge-deep);}
+.item-summary{font-size:14.5px;line-height:1.62;color:#2c2a27;}
+.item-meta{margin-top:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;}
+.item-meta .src{font-weight:700;color:var(--mr-encre);}
+.item-meta .sep{color:var(--mr-ligne);}
+.item-meta .date{font-family:var(--font-en);color:var(--mr-gris);font-weight:500;}
+.item-meta .readmore{margin-left:auto;font-family:var(--font-en);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mr-rouge);text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
+.item-meta .readmore:hover{color:var(--mr-rouge-deep);gap:7px;}
+.item-meta .readmore svg{width:12px;height:12px;}
+.sheet-foot{border-top:2px solid var(--mr-encre);margin-top:36px;padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.sig{font-size:12px;color:var(--mr-gris);letter-spacing:.01em;}
+.sig b{color:var(--mr-encre);font-family:var(--font-en);letter-spacing:.04em;font-weight:800;}
+.sig .em{color:var(--mr-rouge);}
+.foot-note{font-size:11px;color:var(--mr-gris);font-family:var(--font-en);letter-spacing:.03em;}
+.bottomnav{max-width:var(--sheet-w);margin:0 auto 70px;display:flex;gap:14px;padding:0 24px;}
+.bnav-card{flex:1;text-decoration:none;border:1px solid rgba(226,220,210,.14);border-radius:8px;padding:16px 20px;transition:.16s;}
+.bnav-card:hover{border-color:var(--mr-rouge);background:rgba(200,16,46,.06);}
+.bnav-card .dir{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:700;color:rgba(247,243,236,.45);margin-bottom:5px;}
+.bnav-card .t{color:var(--mr-ivoire);font-size:14px;font-weight:600;font-family:var(--font-en);}
+.bnav-card.next{text-align:right;}
+.bnav-card.disabled{opacity:.25;pointer-events:none;}
+@media (max-width:720px){
+  .sheet-pad{padding:36px 24px 32px;}
+  .datenav,.bottomnav{padding:0 16px;}
+  .masthead h1{font-size:26px;}
+  .item-meta .readmore{margin-left:0;}
+  .toolbar-inner{padding:12px 16px;}
+  .tbtn .lbl{display:none;}
+  .tbtn{padding:8px;}
+}
+@media print{
+  body{background:#fff;background-image:none;}
+  .toolbar,.datenav,.bottomnav,.toast,.item-meta .readmore{display:none!important;}
+  .sheet{box-shadow:none;margin:0;max-width:100%;border-radius:0;}
+  .sheet-pad{padding:0;}
+  .item{break-inside:avoid;page-break-inside:avoid;}
+  .section-head h2,.masthead h1{break-after:avoid;}
+  a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <a class="brand-mini en" href="index.html"><span class="dot"></span>&nbsp;DAILY&nbsp;BRIEF</a>
+    <div class="tool-actions">
+      <a class="tbtn" href="index.html" title="전체 아카이브">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5 12 3l9 6.5V21H3z"/><path d="M9 21v-7h6v7"/></svg>
+        <span class="lbl">아카이브</span>
+      </a>
+      <button class="tbtn" onclick="window.print()" title="인쇄">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>
+        <span class="lbl">인쇄</span>
+      </button>
+      <button class="tbtn" id="shareBtn" title="공유 링크 복사">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span class="lbl">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="datenav">
+  <a href="briefing-2026-12-24.html">
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    전날 · 12.24 (목)
+  </a>
+  <span class="today en">TODAY · 2026-12-28</span>
+  <span class="disabled">
+    다음 없음
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+  </span>
+</nav>
+
+<main class="sheet">
+<div class="sheet-pad">
+
+  <div class="masthead">
+    <div class="kicker en">Daily Brief · Design · AI · AX · FDE</div>
+    <h1>Daily <span class="em">Brief</span></h1>
+    <div class="masthead-meta">
+      <div class="publisher">오늘의 트랙 · <b>디자인 · AI</b></div>
+      <div class="pubdate en">2026-12-28 <span class="dow">(월)</span></div>
+    </div>
+  </div>
+
+  <section class="section track-design">
+    <div class="section-head">
+      <span class="section-emoji">🎨</span>
+      <h2>디자인</h2>
+      <span class="en-tag">Design</span>
+      <span class="count en">05</span>
+    </div>
+    <div class="section-rule"></div>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—01</span>
+        <h3><a href="https://design.co.kr/article/185703/" target="_blank" rel="noopener">손그림과 스톱모션으로 만든 2026년 패션 하우스 홀리데이 필름</a></h3>
+        <p class="item-summary">월간디자인이 패션 하우스의 2026년 홀리데이 필름 일곱 편을 골랐다. 디올의 7분 18초짜리 애니메이션은 〈벨빌의 세 쌍둥이〉의 실뱅 쇼메가 1940년대의 전통적인 애니메이션 기법을 활용해 7개월에 걸쳐 완성했다. 프라다는 수천 장의 그림을 손으로 그려 실사 영상과 2D 애니메이션을 결합했고, 디즈니 출신 애니메이터 존 포머로이와 사진가 글렌 루치포드가 함께했다. 바버는 〈월레스와 그로밋〉을 주인공으로 실제 인형과 미니어처 세트를 쓴 스톱모션을 선보였으며, 아드만과의 홀리데이 협업은 올해로 네 번째다.</p>
+        <div class="item-meta">
+          <span class="src">월간디자인</span><span class="sep">·</span><span class="date en">2026-12-24</span><a class="readmore en" href="https://design.co.kr/article/185703/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—02</span>
+        <h3><a href="https://design.co.kr/article/185646/" target="_blank" rel="noopener">오염된 공장 터와 빈 호숫가에 들어선 스웨덴 공공 사우나 두 곳</a></h3>
+        <p class="item-summary">월간디자인이 2026년 스웨덴에 문을 연 공공 사우나 두 곳을 소개했다. 셸레프테오의 ‘크리스털 사우나’는 17년 동안 정화한 옛 목재 공장 터에 조성한 기후 공원 안에 있다. 아티스트 듀오 비예르트 &amp; 베리스트룀이 리튬 결정 모양으로 만들고 분홍빛 스테인리스 거울 판으로 외벽을 감쌌으며, 난로는 미리 저장해 둔 친환경 전기로 돌아간다. 스톡홀름의 ‘호른스툴스바스툰’은 시가 처음으로 직접 운영하는 공공 사우나로, 딘엘요한손이 설계한 150㎡ 규모의 청록색 목조 건물이다. 회원 가입 없이 90분 동안 이용할 수 있고, 건물 앞 부두는 예약하지 않은 사람에게도 무료로 열려 있다.</p>
+        <div class="item-meta">
+          <span class="src">월간디자인</span><span class="sep">·</span><span class="date en">2026-12-24</span><a class="readmore en" href="https://design.co.kr/article/185646/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—03</span>
+        <h3><a href="https://design.co.kr/article/186005/" target="_blank" rel="noopener">1928년 산장을 고쳐 마을 중심 공간으로, 체코 호르제츠 센터</a></h3>
+        <p class="item-summary">월간디자인이 체코 크르코노셰 산맥의 해발 약 1,000m 국경 고개에 있는 호르제츠 센터(Hořec Centre)를 소개했다. 1928년 스키 여행자용 산장으로 지은 건물을 6년에 걸친 설계와 공사 끝에 카페, 영화관, 전시 공간, 스키 대여점, 숙소를 갖춘 공간으로 바꿨다. 설계를 맡은 프라하의 건축 사무소 ADR은 외장재를 걷어 내다 발견한 통나무 구조를 다시 덮지 않고 드러냈다. 새로 더한 계단과 입구 테라스, 엘리베이터는 옛 건물과 구분되도록 노출 콘크리트로 만들었고, 외벽은 마감하지 않은 지역산 낙엽송 판재로 감쌌다.</p>
+        <div class="item-meta">
+          <span class="src">월간디자인</span><span class="sep">·</span><span class="date en">2026-12-25</span><a class="readmore en" href="https://design.co.kr/article/186005/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—04</span>
+        <h3><a href="https://www.designboom.com/technology/vertical-aluminum-turntable-ruka-studio-records-td-1/" target="_blank" rel="noopener">애플 출신 디자이너가 세로로 세운 턴테이블 ‘TD-1’</a></h3>
+        <p class="item-summary">designboom이 로스앤젤레스 기반 루카 스튜디오(Ruka Studio)의 첫 제품인 세로형 턴테이블 TD-1을 소개했다. 폭 3인치의 가공 알루미늄 본체에서 톤암이 뻗어 나오는 구조로, 벽에 걸거나 플로어 스탠드와 탁상용 스탠드에 세워 쓴다. 자석 클램프가 레코드를 고정하고, 카트리지 사양에 맞춰 침압을 자동으로 보정하는 장치를 넣었다. 블루투스와 와이파이를 지원하지만 앱이나 터치스크린 없이 노브와 스위치로 조작한다. 예약 판매가는 1,799달러이며 첫 생산분은 2027년 11월 출하될 예정이다.</p>
+        <div class="item-meta">
+          <span class="src">designboom</span><span class="sep">·</span><span class="date en">2026-12-26</span><a class="readmore en" href="https://www.designboom.com/technology/vertical-aluminum-turntable-ruka-studio-records-td-1/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—05</span>
+        <h3><a href="https://www.creativebloq.com/features/the-best-movie-posters-of-2026" target="_blank" rel="noopener">Creative Bloq가 고른 2026년 영화 포스터</a></h3>
+        <p class="item-summary">Creative Bloq의 Natalie Fear가 올해의 영화 포스터를 순위 없이 골랐다. BLT Communications가 만든 톰 크루즈 주연작 〈Digger〉 포스터는 해체한 워드마크 글자를 쌓아 주인공의 몸을 만들었고, 매체는 이를 솔 바스에 대한 오마주로 읽었다. 〈Wicker〉는 ‘clinch’ 표지로 불리는 빈티지 로맨스 소설의 표지를 익살스럽게 변주했다. 로버트 에거스의 〈Werwulf〉는 달빛 속 뒤틀린 손이 어긋나 보인다는 이유로 반응이 갈렸고, A24의 〈Tony〉는 글자 비중이 큰 구성에 단순한 빨간 산세리프 제목을 썼다.</p>
+        <div class="item-meta">
+          <span class="src">Creative Bloq</span><span class="sep">·</span><span class="date en">2026-12-26</span><a class="readmore en" href="https://www.creativebloq.com/features/the-best-movie-posters-of-2026" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section track-ai">
+    <div class="section-head">
+      <span class="section-emoji">🤖</span>
+      <h2>AI</h2>
+      <span class="en-tag">Artificial Intelligence</span>
+      <span class="count en">05</span>
+    </div>
+    <div class="section-rule"></div>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—01</span>
+        <h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218901" target="_blank" rel="noopener">완성된 이미지를 편집 가능한 레이어로 나누는 이디오그램 ‘레이어라이즈’</a></h3>
+        <p class="item-summary">AI타임스에 따르면 이미지 생성 AI 기업 이디오그램이 ‘이디오그램 4.6 레이어라이즈(Ideogram 4.6 Layerize)’를 출시했다. 포스터나 광고 이미지를 입력하면 배경과 사물, 글자를 개별 레이어로 분리하고, 사물을 제거했을 때 드러나는 배경도 복원한다. 이미지 속 글자는 편집 가능한 텍스트로 변환해 기존 글꼴과 디자인을 유지하면서 문구를 바꾸거나 다른 언어로 번역할 수 있다. 이디오그램 앱과 API에서 이용할 수 있다.</p>
+        <div class="item-meta">
+          <span class="src">AI타임스</span><span class="sep">·</span><span class="date en">2026-12-27</span><a class="readmore en" href="https://www.aitimes.com/news/articleView.html?idxno=218901" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—02</span>
+        <h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218894" target="_blank" rel="noopener">엔비디아 연구원, 코드로 3D 영상을 만드는 ‘나노 코드2비디오’ 공개</a></h3>
+        <p class="item-summary">AI타임스에 따르면 엔비디아의 위캉 첸 연구원이 24일(현지시간) 코드 기반 영상 제작 프레임워크 ‘나노 코드2비디오(nano-code2video)’를 오픈소스로 공개했다. 여러 AI 에이전트가 역할을 나눠 3D 장면과 물리 시뮬레이션, 카메라 움직임을 만들고 블렌더에서 최종 영상을 렌더링한다. 시연에서는 자동차의 움직임과 카메라 구도를 유지한 채 비 내리는 숲길을 햇빛이 비치는 마른 도로로 바꿨다. 오픈AI가 먼저 공개한 영상을 재현한 40초 분량의 랠리카 영상에는 33시간이 걸렸고, 모델 이용 비용은 약 4500달러로 추산됐다. GPU 비용은 별도이며, 연구팀이 장면을 직접 수정하는 수작업도 들어갔다.</p>
+        <div class="item-meta">
+          <span class="src">AI타임스</span><span class="sep">·</span><span class="date en">2026-12-27</span><a class="readmore en" href="https://www.aitimes.com/news/articleView.html?idxno=218894" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—03</span>
+        <h3><a href="https://www.creativebloq.com/news/2026-was-the-year-ai-finally-became-a-pr-disaster-for-brands" target="_blank" rel="noopener">Creative Bloq, 2026년은 AI 광고가 브랜드의 홍보 악재가 된 해</a></h3>
+        <p class="item-summary">Creative Bloq의 디자인 에디터 Daniel John이 올해의 AI 광고 논란을 정리했다. 삼성은 2월 AI로 제작했다는 문구를 눈에 띄게 넣은 광고로 부정적인 댓글을 받았고, 콜게이트와 스케처스, 구찌도 최근 몇 달 사이 AI 사용으로 비판받았다. Just Eat은 어린이용 마르게리타를 마르가리타 칵테일로 그린 메뉴 이미지 때문에 사과했다. 반면 폴라로이드는 AI에 반대하는 옥외 광고를 냈고, 애플은 스톱모션 광고를 공개했다. 옥스퍼드대 출판부가 뽑은 2026년 올해의 단어는 ‘Slopaganda’, 케임브리지 사전의 단어는 ‘Human’이다.</p>
+        <div class="item-meta">
+          <span class="src">Creative Bloq</span><span class="sep">·</span><span class="date en">2026-12-27</span><a class="readmore en" href="https://www.creativebloq.com/news/2026-was-the-year-ai-finally-became-a-pr-disaster-for-brands" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—04</span>
+        <h3><a href="https://zdnet.co.kr/view/?no=20261227123721" target="_blank" rel="noopener">CES 2027, 크리스티와 함께 혁신상 ‘아트테크’ 부문 신설</a></h3>
+        <p class="item-summary">고삼석 동국대 석좌교수가 ZDNet 코리아 칼럼에서 1월 6일부터 나흘간 라스베이거스에서 열리는 CES 2027의 엔터테인먼트 기술 흐름을 짚었다. 칼럼에 따르면 CES 2027은 미술품 경매회사 크리스티와 협력해 혁신상에 ‘아트테크(Art Tech)’ 부문을 새로 만들었다. LG전자의 투명·무선 OLED 디스플레이와 위즈코어의 AI 기반 건축문화유산 복원 솔루션이 이 부문 최고혁신상에 선정됐다. 워너뮤직그룹의 로버트 킨클 CEO는 음악 기업 최고경영자로는 처음으로 CES 공식 기조연설을 맡는다.</p>
+        <div class="item-meta">
+          <span class="src">ZDNet 코리아</span><span class="sep">·</span><span class="date en">2026-12-27</span><a class="readmore en" href="https://zdnet.co.kr/view/?no=20261227123721" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—05</span>
+        <h3><a href="https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes" target="_blank" rel="noopener">메타 직원들, AI 답변이 언론사 방문을 줄일 위험을 알고 있었다</a></h3>
+        <p class="item-summary">The Verge가 잡지 Entrepreneur와 메타의 저작권 소송에서 가림 처리가 풀린 문서를 보도했다. 문서에는 한 메타 직원이 콘텐츠의 혜택을 나누지 않으면서 이익을 얻고 있다고 인정한 발언과, 이용자가 얻는 가치가 언론사의 가치와 상충한다는 다른 직원의 발언이 담겼다. Entrepreneur는 메타가 자사 웹사이트 71만 5,000쪽을 Llama 4 학습에 썼다고 주장한다. 또 메타의 한 내부 테스트에서 외부 출처를 표시한 Meta AI 답변이 0.24%에 그쳤다고 지적했다.</p>
+        <div class="item-meta">
+          <span class="src">The Verge</span><span class="sep">·</span><span class="date en">2026-12-24</span><a class="readmore en" href="https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="sheet-foot">
+    <div class="sig"><b>DAILY BRIEF</b> · 매일 아침 큐레이션 <span class="em">·</span> Design · AI · AX · FDE</div>
+    <div class="foot-note en">Archived · Daily Brief · 2026-12-28</div>
+  </div>
+
+</div>
+</main>
+
+<nav class="bottomnav">
+  <a class="bnav-card" href="briefing-2026-12-24.html">
+    <div class="dir en">‹ PREV</div>
+    <div class="t">2026-12-24 (목)</div>
+  </a>
+  <a class="bnav-card next disabled" href="#">
+    <div class="dir en">NEXT ›</div>
+    <div class="t">최신 브리핑</div>
+  </a>
+</nav>
+
+<div class="toast" id="toast">공유 링크가 복사됐습니다</div>
+
+<script>
+document.getElementById('shareBtn').addEventListener('click',function(){
+  var url=window.location.href;
+  var done=function(){
+    var t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},2200);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(done);
+  }else{done();}
+});
+</script>
+</body>
+</html>
