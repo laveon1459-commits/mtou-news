@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief · 2026-12-29 (화)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --mr-noir:#0F0F0F;--mr-rouge:#C8102E;--mr-rouge-deep:#7A0C1C;--mr-ivoire:#F7F3EC;
+  --mr-encre:#1A1A1A;--mr-gris:#6B6459;--mr-ligne:#E2DCD2;--mr-blanc:#FBF9F5;--sheet-w:820px;
+  --font-ko:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  --font-en:"Inter","Helvetica Neue",Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{font-family:var(--font-ko);background:var(--mr-noir);color:var(--mr-encre);line-height:1.6;
+  background-image:radial-gradient(circle at 50% -10%, #1c1c1c 0%, #0F0F0F 60%);min-height:100vh;-webkit-font-smoothing:antialiased;}
+.en{font-family:var(--font-en);}
+.toolbar{position:sticky;top:0;z-index:50;background:rgba(15,15,15,.86);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(226,220,210,.10);}
+.toolbar-inner{max-width:var(--sheet-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;}
+.brand-mini{display:flex;align-items:center;gap:10px;color:var(--mr-ivoire);text-decoration:none;font-family:var(--font-en);font-weight:800;letter-spacing:.02em;font-size:15px;}
+.brand-mini .dot{width:9px;height:9px;border-radius:50%;background:var(--mr-rouge);display:inline-block;}
+.brand-mini:hover{opacity:.85;}
+.tool-actions{display:flex;gap:8px;}
+.tbtn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(226,220,210,.22);color:var(--mr-ivoire);font-family:var(--font-en);font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:8px 13px;border-radius:999px;cursor:pointer;text-decoration:none;transition:.16s;}
+.tbtn:hover{border-color:var(--mr-rouge);color:#fff;background:rgba(200,16,46,.10);}
+.tbtn svg{width:14px;height:14px;}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);background:var(--mr-encre);color:var(--mr-ivoire);padding:11px 20px;border-radius:8px;font-size:13.5px;border-left:3px solid var(--mr-rouge);opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:0 12px 40px rgba(0,0,0,.5);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.datenav{max-width:var(--sheet-w);margin:22px auto 0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+.datenav a,.datenav span{display:inline-flex;align-items:center;gap:8px;color:rgba(247,243,236,.55);text-decoration:none;font-size:13.5px;font-weight:500;transition:.16s;}
+.datenav a:hover{color:var(--mr-ivoire);}
+.datenav .today{font-family:var(--font-en);font-weight:700;letter-spacing:.06em;color:var(--mr-rouge);font-size:13px;border:1px solid rgba(200,16,46,.4);padding:5px 14px;border-radius:999px;}
+.datenav .disabled{opacity:.25;pointer-events:none;}
+.chev{width:16px;height:16px;}
+.sheet{max-width:var(--sheet-w);margin:22px auto 60px;background:var(--mr-ivoire);border-radius:4px;box-shadow:0 40px 90px -30px rgba(0,0,0,.65);overflow:hidden;}
+.sheet-pad{padding:56px 64px 48px;}
+.masthead{border-bottom:2px solid var(--mr-encre);padding-bottom:22px;margin-bottom:8px;}
+.kicker{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.34em;font-size:11px;font-weight:700;color:var(--mr-rouge);margin-bottom:14px;}
+.masthead h1{font-size:34px;font-weight:800;letter-spacing:-.01em;color:var(--mr-encre);line-height:1.2;}
+.masthead h1 .em{color:var(--mr-rouge);}
+.masthead-meta{display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;flex-wrap:wrap;gap:8px;}
+.publisher{font-size:13.5px;color:var(--mr-gris);font-weight:500;}
+.publisher b{color:var(--mr-encre);font-weight:700;}
+.pubdate{font-family:var(--font-en);font-size:14px;font-weight:600;color:var(--mr-encre);letter-spacing:.02em;}
+.pubdate .dow{color:var(--mr-rouge);}
+.section{margin-top:44px;}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+.section-emoji{font-size:22px;line-height:1;}
+.section-head h2{font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--mr-encre);}
+.section-head .en-tag{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.22em;font-size:10.5px;font-weight:700;color:var(--mr-gris);margin-left:2px;}
+.section-head .count{margin-left:auto;font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--mr-rouge);letter-spacing:.04em;}
+.section-rule{height:2px;background:var(--mr-rouge);width:100%;margin-bottom:4px;}
+.item{padding:26px 0;border-bottom:1px solid var(--mr-ligne);}
+.item:last-child{border-bottom:none;}
+.item-num{font-family:var(--font-en);font-weight:900;font-size:13px;color:var(--mr-rouge);letter-spacing:.02em;margin-bottom:9px;display:inline-block;}
+.item-body h3{font-size:18.5px;font-weight:700;line-height:1.42;color:var(--mr-encre);margin-bottom:10px;letter-spacing:-.005em;}
+.item-body h3 a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--mr-rouge),var(--mr-rouge));background-size:0% 1.5px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .25s;}
+.item-body h3 a:hover{background-size:100% 1.5px;color:var(--mr-rouge-deep);}
+.item-summary{font-size:14.5px;line-height:1.62;color:#2c2a27;}
+.item-meta{margin-top:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;}
+.item-meta .src{font-weight:700;color:var(--mr-encre);}
+.item-meta .sep{color:var(--mr-ligne);}
+.item-meta .date{font-family:var(--font-en);color:var(--mr-gris);font-weight:500;}
+.item-meta .readmore{margin-left:auto;font-family:var(--font-en);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mr-rouge);text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
+.item-meta .readmore:hover{color:var(--mr-rouge-deep);gap:7px;}
+.item-meta .readmore svg{width:12px;height:12px;}
+.sheet-foot{border-top:2px solid var(--mr-encre);margin-top:36px;padding-top:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.sig{font-size:12px;color:var(--mr-gris);letter-spacing:.01em;}
+.sig b{color:var(--mr-encre);font-family:var(--font-en);letter-spacing:.04em;font-weight:800;}
+.sig .em{color:var(--mr-rouge);}
+.foot-note{font-size:11px;color:var(--mr-gris);font-family:var(--font-en);letter-spacing:.03em;}
+.bottomnav{max-width:var(--sheet-w);margin:0 auto 70px;display:flex;gap:14px;padding:0 24px;}
+.bnav-card{flex:1;text-decoration:none;border:1px solid rgba(226,220,210,.14);border-radius:8px;padding:16px 20px;transition:.16s;}
+.bnav-card:hover{border-color:var(--mr-rouge);background:rgba(200,16,46,.06);}
+.bnav-card .dir{font-family:var(--font-en);text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:700;color:rgba(247,243,236,.45);margin-bottom:5px;}
+.bnav-card .t{color:var(--mr-ivoire);font-size:14px;font-weight:600;font-family:var(--font-en);}
+.bnav-card.next{text-align:right;}
+.bnav-card.disabled{opacity:.25;pointer-events:none;}
+@media (max-width:720px){
+  .sheet-pad{padding:36px 24px 32px;}
+  .datenav,.bottomnav{padding:0 16px;}
+  .masthead h1{font-size:26px;}
+  .item-meta .readmore{margin-left:0;}
+  .toolbar-inner{padding:12px 16px;}
+  .tbtn .lbl{display:none;}
+  .tbtn{padding:8px;}
+}
+@media print{
+  body{background:#fff;background-image:none;}
+  .toolbar,.datenav,.bottomnav,.toast,.item-meta .readmore{display:none!important;}
+  .sheet{box-shadow:none;margin:0;max-width:100%;border-radius:0;}
+  .sheet-pad{padding:0;}
+  .item{break-inside:avoid;page-break-inside:avoid;}
+  .section-head h2,.masthead h1{break-after:avoid;}
+  a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <a class="brand-mini en" href="index.html"><span class="dot"></span>&nbsp;DAILY&nbsp;BRIEF</a>
+    <div class="tool-actions">
+      <a class="tbtn" href="index.html" title="전체 아카이브">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9.5 12 3l9 6.5V21H3z"/><path d="M9 21v-7h6v7"/></svg>
+        <span class="lbl">아카이브</span>
+      </a>
+      <button class="tbtn" onclick="window.print()" title="인쇄">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>
+        <span class="lbl">인쇄</span>
+      </button>
+      <button class="tbtn" id="shareBtn" title="공유 링크 복사">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span class="lbl">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="datenav">
+  <a href="briefing-2026-12-28.html">
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    전날 · 12.28 (월)
+  </a>
+  <span class="today en">TODAY · 2026-12-29</span>
+  <span class="disabled">
+    다음 없음
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+  </span>
+</nav>
+
+<main class="sheet">
+<div class="sheet-pad">
+
+  <div class="masthead">
+    <div class="kicker en">Daily Brief · Design · AI · AX · FDE</div>
+    <h1>Daily <span class="em">Brief</span></h1>
+    <div class="masthead-meta">
+      <div class="publisher">오늘의 트랙 · <b>디자인 · AI</b></div>
+      <div class="pubdate en">2026-12-29 <span class="dow">(화)</span></div>
+    </div>
+  </div>
+
+  <section class="section track-design">
+    <div class="section-head">
+      <span class="section-emoji">🎨</span>
+      <h2>디자인</h2>
+      <span class="en-tag">Design</span>
+      <span class="count en">05</span>
+    </div>
+    <div class="section-rule"></div>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—01</span>
+        <h3><a href="https://design.co.kr/article/186520/" target="_blank" rel="noopener">해녀 공동체의 규칙과 처벌을 해양 쓰레기로 옮긴 ‘바다의 규율’</a></h3>
+        <p class="item-summary">월간디자인이 스페큘러티브 디자인 아티스트 셀린박의 프로젝트 ‘바다의 규율(Mare Regula)’을 소개했다. 제주 하도리에서 해녀들과 함께 지내며 들은 공동체의 규율과 처벌의 기억을, 해녀들이 물질 중 건져 올린 해양 쓰레기를 재료로 한 오브제 4점으로 만들었다. ‘손벌’은 하군 한 사람의 잘못으로 중군과 상군까지 물질을 금지당했던 연대 처벌을 세 사람이 동시에 붙잡아야 하는 형태로 구현했다. 이 프로젝트는 2026 코어77 디자인 어워드 사변적 디자인 부문을 수상했고, 2026년 11월 디자인 부산에서 공개됐다.</p>
+        <div class="item-meta">
+          <span class="src">월간디자인</span><span class="sep">·</span><span class="date en">2026-12-28</span><a class="readmore en" href="https://design.co.kr/article/186520/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—02</span>
+        <h3><a href="https://www.newswire.co.kr/newsRead.php?no=1050200" target="_blank" rel="noopener">‘키크니 특별전’, 2027년 4월 부산 영도 피아크에서 개최</a></h3>
+        <p class="item-summary">전시기획사 지엔씨미디어가 보도자료를 통해 ‘키크니 특별전’의 부산 개최를 발표했다. 전시는 2027년 4월 17일부터 10월 11일까지 부산 영도의 복합문화공간 피아크(P.ARK)에서 열린다. 키크니는 언어유희와 사연 일러스트로 알려진 일러스트레이터이자 인스타툰 작가다. 지엔씨미디어는 서울 전시의 누적 관객이 20만 명을 넘었다고 밝혔으며, 부산 전시의 세부 프로그램은 추후 안내할 예정이다.</p>
+        <div class="item-meta">
+          <span class="src">뉴스와이어</span><span class="sep">·</span><span class="date en">2026-12-24</span><a class="readmore en" href="https://www.newswire.co.kr/newsRead.php?no=1050200" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—03</span>
+        <h3><a href="https://heypop.kr/n/148249" target="_blank" rel="noopener">우주 탐사 이미지 200만 장을 학습한 AI, 레픽 아나돌 서울 개인전</a></h3>
+        <p class="item-summary">헤이팝이 퐁피두센터 한화에서 열리는 〈레픽 아나돌, 기계 기억: 우주〉를 소개했다. 우주망원경과 탐사선이 촬영한 이미지 200만 장 이상을 AI에 학습시켜 만든 미디어아트 전시로, 작품 11점이 나왔다. 〈인피니티 룸: 우주〉는 가로·세로 6m, 높이 8m 공간의 세 면에 영상을 펼치고 천장과 바닥을 거울로 마감한 설치 작품이며, 영상 길이는 약 16분이다. 2024년 북촌 푸투라 서울, 올해 2월 울산시립미술관에 이은 국내 세 번째 개인전으로 2027년 3월 28일까지 열린다.</p>
+        <div class="item-meta">
+          <span class="src">헤이팝</span><span class="sep">·</span><span class="date en">2026-12-22</span><a class="readmore en" href="https://heypop.kr/n/148249" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—04</span>
+        <h3><a href="https://www.creativebloq.com/news/the-best-logo-of-2026-shows-the-enduring-power-of-minimalist-design" target="_blank" rel="noopener">Creative Bloq가 뽑은 2026년 최고의 로고, 헬싱키 ‘The Train Factory’</a></h3>
+        <p class="item-summary">Creative Bloq의 Joe Foley가 주관적인 선택이라고 전제하며 올해 최고의 로고로 헬싱키의 음식·음료·문화 공간 The Train Factory를 꼽았다. 옛 기관차 제조 시설에 들어선 곳으로, 로고는 hasan &amp; partners가 만들었다. 심벌은 정비할 때 열차를 안전하게 들어 올릴 수 있는 위치를 알리려고 차량 옆면에 표시하던 기호에서 가져왔고, 그 모양이 알파벳 T와 맞아떨어졌다. 산세리프 워드마크도 열차에 스텐실로 찍힌 그래픽에서 영감을 받았다. 매체는 브라질 에이전시 Tátil이 다듬은 Caixa 은행 로고 등도 함께 언급했다.</p>
+        <div class="item-meta">
+          <span class="src">Creative Bloq</span><span class="sep">·</span><span class="date en">2026-12-29</span><a class="readmore en" href="https://www.creativebloq.com/news/the-best-logo-of-2026-shows-the-enduring-power-of-minimalist-design" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">D—05</span>
+        <h3><a href="https://www.designboom.com/design/matt-proctor-electric-guitars-wood-sculptural-interview/" target="_blank" rel="noopener">자연히 죽거나 쓰러진 나무로 만드는 Matt Proctor의 일렉트릭 기타</a></h3>
+        <p class="item-summary">designboom이 미국 포틀랜드의 1902년 목조 창고에서 혼자 작업하는 기타 제작자 Matt Proctor를 인터뷰했다. 금속 조각을 하던 그는 17년 동안 일렉트릭 기타를 만들어 왔고, 자연히 죽거나 폭풍에 쓰러진 지역 나무를 주로 쓴다. 나무판의 결과 옹이를 살핀 뒤 연필이나 분필로 나무에 바로 스케치하고, 띠톱으로 잘라 줄과 끌로 다듬는다. 한 대를 만드는 데 약 3개월이 걸린다. 특정 디자인을 주문받지 않으며 가격은 1만 달러부터다.</p>
+        <div class="item-meta">
+          <span class="src">designboom</span><span class="sep">·</span><span class="date en">2026-12-28</span><a class="readmore en" href="https://www.designboom.com/design/matt-proctor-electric-guitars-wood-sculptural-interview/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section track-ai">
+    <div class="section-head">
+      <span class="section-emoji">🤖</span>
+      <h2>AI</h2>
+      <span class="en-tag">Artificial Intelligence</span>
+      <span class="count en">05</span>
+    </div>
+    <div class="section-rule"></div>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—01</span>
+        <h3><a href="https://www.creativebloq.com/features/the-big-cg-and-animation-trends-that-will-shape-2027-according-to-autodesk" target="_blank" rel="noopener">오토데스크 임원이 꼽은 2027년 CG·애니메이션 흐름 일곱 가지</a></h3>
+        <p class="item-summary">Creative Bloq가 오토데스크 미디어·엔터테인먼트 부문의 Matt Sivertson이 내놓은 2027년 전망 일곱 가지를 정리했다. 그는 여러 AI 모델과 도구, 작업 과정을 하나의 제작 안에서 함께 작동하게 하는 일이 중요해질 것으로 봤다. AI 생성물의 다음 단계는 더 화려한 화면보다 장면 사이의 연속성과 일관성, 물리적 사실감이라고 예측했다. 로토스코핑과 카메라 트래킹 같은 반복 작업을 AI가 맡을 수 있다고도 했는데, 일자리의 50%가 아니라 아티스트 업무 중 가장 힘든 50%를 덜어 낸다는 설명이다.</p>
+        <div class="item-meta">
+          <span class="src">Creative Bloq</span><span class="sep">·</span><span class="date en">2026-12-28</span><a class="readmore en" href="https://www.creativebloq.com/features/the-big-cg-and-animation-trends-that-will-shape-2027-according-to-autodesk" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—02</span>
+        <h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218932" target="_blank" rel="noopener">미출시 인디 게임, 방송인이 클로드로 20분 만에 모방해 논란</a></h3>
+        <p class="item-summary">AI타임스에 따르면 인터넷 방송인 펠릭스 렝옐(xQc)이 21일(현지시간) 생방송에서 클로드로 인디 게임 ‘베이스먼트 투 더 스카이’와 유사한 게임의 초기 버전을 약 20분 만에 만들었다. 원작은 한 인디 개발자가 1년 넘게 제작해 내년 2분기 정식 출시를 앞둔 게임으로, 렝옐은 공개된 체험판을 바탕으로 삼았다. 원작 개발자는 정식 출시 전에 다른 사람들이 AI로 유사 게임을 만들어 출시할 수 있다는 점이 문제라고 지적했다. 렝옐은 자신이 만든 게임을 출시할 계획이 없고 원작의 그래픽 등을 가져다 쓰지 않았다고 주장했다.</p>
+        <div class="item-meta">
+          <span class="src">AI타임스</span><span class="sep">·</span><span class="date en">2026-12-29</span><a class="readmore en" href="https://www.aitimes.com/news/articleView.html?idxno=218932" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—03</span>
+        <h3><a href="https://zdnet.co.kr/view/?no=20261228174725" target="_blank" rel="noopener">문체부 2027년 트렌드 분석, AI 관련 언급에서 ‘판단’ 183.2% 증가</a></h3>
+        <p class="item-summary">문화체육관광부가 올해 1월부터 11월까지 수집한 온라인 빅데이터 약 5억100만 건을 분석해 ‘2027년 7대 사회문화 트렌드’를 28일 발표했다. AI 관련 온라인 언급량은 지난해 같은 기간보다 57.8% 늘었고, 세부 키워드에서는 ‘판단’이 183.2%, ‘검증’이 166.3%, ‘사람’이 162.9% 증가했다. 문체부는 결과를 검증하고 책임지는 인간의 전문성이 새로운 경쟁력으로 떠오르고 있다고 분석했다. 소비와 여가 분야에서는 취향 관련 언급량이 6.6%, ‘현장’ 키워드가 78.2% 늘었다.</p>
+        <div class="item-meta">
+          <span class="src">ZDNet 코리아</span><span class="sep">·</span><span class="date en">2026-12-28</span><a class="readmore en" href="https://zdnet.co.kr/view/?no=20261228174725" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—04</span>
+        <h3><a href="https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/" target="_blank" rel="noopener">데이팅 앱 힌지가 AI를 앞세우지 않는 이유, Z세대의 거부감</a></h3>
+        <p class="item-summary">TechCrunch가 데이팅 앱 힌지(Hinge)의 CEO Jackie Jantos를 인터뷰했다. 그는 Z세대 이용자가 AI 사용에 저항하고 있으며, 매우 사적인 정보를 내주는 데 대한 불신이 크다고 말했다. 힌지는 AI를 추천 시스템과 안전 기능, 프로필 답변에 대한 피드백에 쓰되 보조 역할로 둔다. 모회사 매치 그룹의 3분기 실적에 따르면 힌지의 월간 활성 이용자는 전년보다 12% 늘었다.</p>
+        <div class="item-meta">
+          <span class="src">TechCrunch</span><span class="sep">·</span><span class="date en">2026-12-28</span><a class="readmore en" href="https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="item no-image">
+      <div class="item-body">
+        <span class="item-num en">A—05</span>
+        <h3><a href="https://www.aitimes.com/news/articleView.html?idxno=218939" target="_blank" rel="noopener">추가 학습 없이 AI의 PC 조작을 앞당긴 오픈소스 ‘플래시CUA’</a></h3>
+        <p class="item-summary">AI타임스에 따르면 카네기멜런대 연구진이 22일(현지시간) 기존 오픈 모델을 실시간 컴퓨터 제어에 쓸 수 있게 하는 오픈소스 기술 ‘플래시CUA(FlashCUA)’를 공개했다. 알리바바의 큐원4 모델로 1080p 화면을 캡처하고 분석해 명령을 실행하기까지 약 100밀리초가 걸렸다. 연속으로 나타나는 목표물 30개를 클릭하는 시험에서 큐원4는 목표물당 평균 219밀리초로, 504밀리초인 오픈AI의 스카이다이브보다 빨랐다. 스카이다이브 구동에 쓰인 서버 사양은 공개되지 않았다. 반면 복잡한 작업 평가에서 큐원4의 점수는 75.8%로 스카이다이브 기본 모드의 87.6%보다 낮았다. 연구진은 추가 학습 없이 현재 시스템을 그대로 상용화하는 것은 권장하지 않는다고 밝혔다.</p>
+        <div class="item-meta">
+          <span class="src">AI타임스</span><span class="sep">·</span><span class="date en">2026-12-29</span><a class="readmore en" href="https://www.aitimes.com/news/articleView.html?idxno=218939" target="_blank" rel="noopener">원문 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="sheet-foot">
+    <div class="sig"><b>DAILY BRIEF</b> · 매일 아침 큐레이션 <span class="em">·</span> Design · AI · AX · FDE</div>
+    <div class="foot-note en">Archived · Daily Brief · 2026-12-29</div>
+  </div>
+
+</div>
+</main>
+
+<nav class="bottomnav">
+  <a class="bnav-card" href="briefing-2026-12-28.html">
+    <div class="dir en">‹ PREV</div>
+    <div class="t">2026-12-28 (월)</div>
+  </a>
+  <a class="bnav-card next disabled" href="#">
+    <div class="dir en">NEXT ›</div>
+    <div class="t">최신 브리핑</div>
+  </a>
+</nav>
+
+<div class="toast" id="toast">공유 링크가 복사됐습니다</div>
+
+<script>
+document.getElementById('shareBtn').addEventListener('click',function(){
+  var url=window.location.href;
+  var done=function(){
+    var t=document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},2200);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(done);
+  }else{done();}
+});
+</script>
+</body>
+</html>
